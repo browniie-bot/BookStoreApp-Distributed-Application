@@ -19,6 +19,7 @@ public class BookstorePaymentServiceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(BookstorePaymentServiceApplication.class, args);
 		Stripe.apiKey = "sk_test_51HyGx6G9R9y827ntfKTizO243LzKHnaNIucO8i7apU0zuTIE5iNAes6l64aoWczGwiCnnBNsvvrgS95nfpbWa2cw00FnScmrhd";
+		Stripe.setMaxNetworkRetries(0);
 	}
 
 }
