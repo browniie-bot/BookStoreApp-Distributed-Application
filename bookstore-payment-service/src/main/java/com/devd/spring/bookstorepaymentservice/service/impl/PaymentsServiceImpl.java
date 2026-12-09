@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -45,12 +46,13 @@ public class PaymentsServiceImpl implements PaymentsService {
         params.put("payment_method", createPaymentRequest.getPaymentMethodId());
         params.put("customer", customer.getPaymentCustomerId());
         params.put("confirm", true);
+        params.put("expand", Collections.singletonList("latest_charge"));
 
         try {
             PaymentIntent paymentIntent = PaymentIntent.create(params);
             CreatePaymentResponse createPaymentResponse = new CreatePaymentResponse();
 
-            Optional<Charge> paidRecord = paymentIntent.getCharges().getData().stream().filter(Charge::getPaid).findAny();
+            Optional<Charge> paidRecord = Optional.ofNullable(paymentIntent.getLatestChargeObject()).filter(Charge::getPaid);
 
             if (paidRecord.isPresent()) {
                 createPaymentResponse.setPaymentId(paidRecord.get().getId());
